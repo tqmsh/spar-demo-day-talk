@@ -93,6 +93,8 @@ def main():
         data = extract(sys.argv[1])
         if "multi" in old:   # multi-teacher round (8 Dec 2026): written by hand from gigi/3-forensics/phase2/call_8dec/over_training.json
             data["multi"] = old["multi"]
+        if "inside" in old:   # slide 5 (17 Dec 2026): written by hand, its source files are named in the entry
+            data["inside"] = old["inside"]
         if len(sys.argv) > 2:
             data["tq"] = extract_tq(sys.argv[2])
         data_path.write_text(json.dumps(data, indent=1))

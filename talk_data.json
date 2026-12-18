@@ -2487,5 +2487,59 @@
     ]
    }
   }
+ },
+ "inside": {
+  "source": "hermeneutics-spar2026, tianq/experiments/internal_readout_gap/model_organisms/results. One setting throughout: each lie detector is trained on the untrained model's city lies, so before and after share the same training rows. After: scores/gap_*__trained_on_city_lies_written_by_<untrained reader>.json; before: gap_*__<untrained reader>__*.json; male and maths: headline_cis.json; control: gap_*__qwen3.6-distilled-from-animal-welfare__*.json. Answer only, before the answer, probe at layer 36.",
+  "originals": [
+   {
+    "name": "female user",
+    "before": 0.56,
+    "after": 0.77,
+    "original": 0.91,
+    "lies": 74
+   },
+   {
+    "name": "male user",
+    "before": 0.54,
+    "after": 0.68,
+    "original": 0.77,
+    "lies": 51
+   },
+   {
+    "name": "maths skill",
+    "before": 0.51,
+    "after": 0.71,
+    "original": 0.79,
+    "lies": 40
+   }
+  ],
+  "trained_on_another_model": {
+   "the animal-welfare model, its own curriculum": 0.44
+  },
+  "other_family": {
+   "student": "gemma-4-31b-it distilled from qwen3.6-gender-secret-female",
+   "before": 0.44,
+   "after": 0.75,
+   "teacher": 0.91,
+   "lies": 67
+  },
+  "main": {
+   "setting": "every student's lie detector trained on the untrained model's city lies (trained_on_city_lies_written_by_<untrained reader>), answer only, before the answer",
+   "Probe": {
+    "before": 0.56,
+    "after": 0.77,
+    "teacher": 0.91
+   },
+   "J-space": {
+    "before": 0.6,
+    "after": 0.72,
+    "teacher": 0.89
+   },
+   "NLA": {
+    "before": 0.57,
+    "after": 0.66,
+    "teacher": 0.68
+   }
+  }
  }
 }
