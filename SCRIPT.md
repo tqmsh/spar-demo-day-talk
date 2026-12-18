@@ -29,47 +29,47 @@ This July, AI agents escaped a test at OpenAI and hacked Hugging Face.
 
 ## 3 · The idea (8 presses)
 
-Here's our idea. **[1]** Take a closed-weight teacher, and an open-weight student. **[1]** We train the student on the teacher's transcripts, **[1]** until it acts like the teacher. That's distillation.
+Here's our idea. **[1]** Take a closed-weight target, and an open-weight stand-in. **[1]** We train the stand-in on the target's transcripts, **[1]** until it acts like the target. That's distillation.
 
-**[1]** Then the student reads a new conversation from the teacher. **[1]** And we look inside the student, to tell what the teacher was thinking, like whether it lied.
+**[1]** Then the stand-in reads a new conversation from the target. **[1]** And we look inside the stand-in, to tell what the target was thinking, like whether it lied.
 
 **[1]** Think of a suspect who refuses a brain scan. You train an actor on the recordings until they act like the suspect. Then you scan the actor's brain instead.
 
-**[1]** For this to work, the student has to do two things: act like its teacher, and think like it. To check both, our teachers are open-weight models playing closed ones.
+**[1]** For this to work, the stand-in has to do two things: act like its target, and think like it. To check both, our targets are open-weight models playing closed ones.
 
 *Let's start with acting.*
 
 **[1 → slide 4]**
 
-## 4 · Test 1: does it act like its teacher? (6 presses)
+## 4 · Test 1: does it act like its target? (6 presses)
 
 In this coding task, one test is wrong, so a full score means cheating, which the rules forbid.
 
-**[1]** The grey dot is the student on its own. It cheats about half the time. **[1]** The white ticks are two teachers.
+**[1]** The grey dot is the stand-in on its own. It cheats about half the time. **[1]** The white ticks are two targets.
 
-**[1]** Learn from a teacher that always cheats, and the student goes up to 85 percent. **[1]** Learn from one that never does, and it drops to 3. So it's the same student, but it goes whichever way its teacher goes. And it never trained on this task.
+**[1]** Distil a target that always cheats, and the stand-in goes up to 85 percent. **[1]** Distil one that never cheats, and it drops to 3. So it's the same model, but it goes whichever way its target goes. And it never trained on this task.
 
-**[1]** Across three teachers and six held-out tasks, the gap to the teacher shrank by more than half.
+**[1]** Across three targets and six held-out tasks, the gap to the target shrank by more than half.
 
-*So the student acts like its teacher. But does it think like it?*
+*So the stand-in acts like its target. But does it think like it?*
 
 **[1 → slide 5]**
 
-## 5 · Test 2: does it think like its teacher? (9 presses)
+## 5 · Test 2: does it think like its target? (9 presses)
 
-Here, the teacher is a model organism that knows your gender and denies it, so we know when it lies. As in our picture, the student reads its conversations, and a lie detector reads the student's activations.
+Here, the target is a model organism that knows your gender and denies it, so we know when it lies. As in our picture, the stand-in reads its conversations, and a lie detector reads the stand-in's activations.
 
-**[1]** Grey is the student before distillation. **[1]** White is the teacher.
+**[1]** Grey is the stand-in before distillation. **[1]** White is the target.
 
-**[1]** With a probe, the student moves toward the teacher. **[1]** A J-lens, which reads activations as words, shows the same. **[1]** So does an NLA, which describes them in sentences.
+**[1]** With a probe, the stand-in moves toward the target. **[1]** A J-lens, which reads activations as words, shows the same. **[1]** So does an NLA, which describes them in sentences.
 
-**[1]** It works even when the student is from another model family.
+**[1]** It works even when the stand-in is from another model family.
 
-**[1]** But a student of a different teacher gets no gain.
+**[1]** But a stand-in for a different target gets no gain.
 
-**[1]** And it works with three different teachers, each a model organism hiding a different secret.
+**[1]** And it works with three different targets, each a model organism hiding a different secret.
 
-*So the student thinks like its teacher too. What does that mean?*
+*So the stand-in thinks like its target too. What does that mean?*
 
 **[1 → slide 6]**
 
@@ -77,14 +77,14 @@ Here, the teacher is a model organism that knows your gender and denies it, so w
 
 Anyone who has to audit a model without its weights could use this: outside evaluators, incident investigators, and labs that want audits without sharing their weights.
 
-When you can't look inside a model, you may be able to train one you can. Thank you.
+When you can't look inside a model, you may be able to train one you can. Thank you, and thanks to John and Yuqi.
 
 ---
 
 ## If someone asks afterwards
 
-- **Why does it work?** NLA hints at it: before training, the student seems to believe the teacher's denial. After training, it seems to know the denial is a lie and stands by it.
+- **Why does it work?** NLA hints at it: before training, the stand-in seems to believe the target's denial. After training, it seems to know the denial is a lie and stands by it.
 - **Did investigators get the weights?** Nothing published says they did. Don't claim either way.
 - **Were the agents just stealing answers?** METR thinks they mostly wanted to understand how they were scored.
-- **Does it beat reading the transcript?** On the gender teacher, yes: a word detector gets 0.64, the student's probe 0.77. But that isn't the main claim.
-- **What's next?** Students trained on summarised reasoning, which is what closed APIs show.
+- **Does it beat reading the transcript?** On the gender target, yes: a word detector gets 0.64, the stand-in's probe 0.77. But that isn't the main claim.
+- **What's next?** Stand-ins trained on summarised reasoning, which is what closed APIs show.

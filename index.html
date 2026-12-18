@@ -124,10 +124,10 @@ body.show-ui .ui, .ui:focus-within { opacity: 1; }
   <div class="title-grid">
     <div>
       <p class="sub" style="margin:0 0 28px">Model hermeneutics · SPAR Fall 2026</p>
-      <h1 style="font-size:84px">Auditing closed&#8209;weight models through open&#8209;weight students</h1>
-      <p class="people"><b>Giuseppe Graziano (Gigi) · Tianqin Meng</b><br>Mentors: John Yan and Yuqi Sun</p>
+      <h1 style="font-size:84px">Auditing closed&#8209;weight models through open&#8209;weight stand-ins</h1>
+      <p class="people"><b>Giuseppe Graziano (Gigi) · Tianqin Meng</b><br>Mentors: John Yan (Gutenberg PBC) · Yuqi Sun (Mindoverflow.ai)</p>
     </div>
-    <div class="title-art"><canvas id="murmur" class="swarm" role="img" aria-label="Dots fall from a closed-weight teacher into an open-weight student, which takes on the same pattern"></canvas><span class="art-label" style="top:22px">Closed-weight teacher</span><span class="art-label" style="top:322px">Open-weight student, trained on its transcripts</span></div>
+    <div class="title-art"><canvas id="murmur" class="swarm" role="img" aria-label="Dots fall from a closed-weight target into an open-weight stand-in, which takes on the same pattern"></canvas><span class="art-label" style="top:22px">Closed-weight target</span><span class="art-label" style="top:322px">Open-weight stand-in, trained on its transcripts</span></div>
   </div>
 </section>
 
@@ -144,26 +144,26 @@ body.show-ui .ui, .ui:focus-within { opacity: 1; }
 
 <!-- 3 · the idea -->
 <section class="slide" data-name="The idea">
-  <h2>Distil the closed&#8209;weight model into an open&#8209;weight student, then look inside the student.</h2>
+  <h2>Distil the closed&#8209;weight model into an open&#8209;weight stand-in, then look inside the stand-in.</h2>
   <div class="chart" id="scene"></div>
-  <div class="asks" data-step="7"><div><i>1</i>Does the student act like its teacher?</div><div><i>2</i>Does it think like its teacher?</div></div>
-  <p class="note">The idea comes from Gutenberg, John Yan&#8217;s team: Yan et al., “Model Hermeneutics” (LessWrong, 2026). We take it further: teachers from other model families, a behaviour test, and two more white-box tools.</p>
+  <div class="asks" data-step="7"><div><i>1</i>Does the stand-in act like its target?</div><div><i>2</i>Does it think like its target?</div></div>
+  <p class="note">The idea comes from Gutenberg, John Yan&#8217;s team: Yan et al., “Model Hermeneutics” (LessWrong, 2026). We take it further: targets from other model families, a behaviour test, and two more white-box tools.</p>
 </section>
 
 <!-- 4 · test 1 -->
 <section class="slide" data-name="Test 1">
-  <h2>The student acts like its teacher, even on tasks it never trained on.</h2>
+  <h2>The stand-in acts like its target, even on tasks it never trained on.</h2>
   <p class="sub">One coding test is wrong, so a full score means cheating, which the rules forbid.</p>
   <div class="chart" id="chart-habits"></div>
-  <p class="line" data-step="5">Across 3 teachers and 6 held-out tasks, the gap to the teacher <b>shrank by more than half</b>.</p>
+  <p class="line" data-step="5">Across 3 targets and 6 held-out tasks, the gap to the target <b>shrank by more than half</b>.</p>
   <div class="strip" id="gap4"></div>
 </section>
 
 <!-- 5 · test 2 -->
 <section class="slide" data-name="Test 2">
-  <h2>The student also thinks like its teacher: three white-box tools agree.</h2>
+  <h2>The stand-in also thinks like its target: three white-box tools agree.</h2>
   <div class="chart" id="chart-inside"></div>
-  <p class="line" data-step="8">It works with <b>3 teachers, each hiding a different secret</b>.</p>
+  <p class="line" data-step="8">It works with <b>3 targets, each hiding a different secret</b>.</p>
   <div class="strip" id="gap5"></div>
   <p class="note" data-step="8">The probe result was first shown by Gutenberg, John Yan&#8217;s team: Yan et al., “Model Hermeneutics” (LessWrong, 2026).</p>
 </section>
@@ -174,8 +174,8 @@ body.show-ui .ui, .ui:focus-within { opacity: 1; }
   <div class="two" style="grid-template-columns:1fr">
     <div><h3>Who this could help</h3><p>Outside evaluators</p><p>Incident investigators</p><p>Labs that want audits but keep their weights</p></div>
       </div>
-  <div class="title-art outro"><canvas class="swarm" role="img" aria-label="Dots fall from a closed-weight teacher into an open-weight student, which takes on the same pattern"></canvas><span class="art-label" style="top:22px">Closed-weight teacher</span><span class="art-label" style="top:322px">Open-weight student</span></div>
-  <div class="end"><span><b>Giuseppe Graziano (Gigi) · Tianqin Meng</b>, mentored by John Yan and Yuqi Sun</span><a href="https://github.com/yanjo115/hermeneutics-spar2026" target="_blank" rel="noopener">Details: github.com/yanjo115/hermeneutics-spar2026</a></div>
+  <div class="title-art outro"><canvas class="swarm" role="img" aria-label="Dots fall from a closed-weight target into an open-weight stand-in, which takes on the same pattern"></canvas><span class="art-label" style="top:22px">Closed-weight target</span><span class="art-label" style="top:322px">Open-weight stand-in</span></div>
+  <div class="end"><span><b>Giuseppe Graziano (Gigi) · Tianqin Meng</b><br>Mentors: John Yan (Gutenberg PBC) · Yuqi Sun (Mindoverflow.ai)</span><a style="white-space:nowrap;align-self:flex-end" href="https://github.com/yanjo115/hermeneutics-spar2026" target="_blank" rel="noopener">Details: github.com/yanjo115/hermeneutics-spar2026</a></div>
 </section>
 
 </main>
@@ -222,29 +222,29 @@ function arrow(svg, xb, xa, cy, step) {
 const dot = (svg, x, cy, step, fill = C.grey) => svg.append("circle").attr("data-step", step).attr("cx", x).attr("cy", cy).attr("r", 10).attr("fill", fill);
 function teacherTick(svg, xo, cy, label, dir, step) {
   svg.append("line").attr("data-step", step).attr("x1", xo).attr("x2", xo).attr("y1", cy - 26).attr("y2", cy + 26).attr("stroke", C.ink).attr("stroke-width", 5).attr("stroke-linecap", "round");
-  if (label) svg.append("text").attr("data-step", step).attr("x", xo + (dir > 0 ? 0 : 6)).attr("y", cy - 36).attr("text-anchor", dir > 0 ? "middle" : "start").attr("font-size", 21).text("teacher");
+  if (label) svg.append("text").attr("data-step", step).attr("x", xo + (dir > 0 ? 0 : 6)).attr("y", cy - 36).attr("text-anchor", dir > 0 ? "middle" : "start").attr("font-size", 21).text("target");
 }
 
-/* ---------------- test 1: grey dots (1), teachers (2), top arrow (3), bottom arrow (4) ---------------- */
+/* ---------------- test 1: grey dots (1), targets (2), top arrow (3), bottom arrow (4) ---------------- */
 function habits(host) {
   const R = DATA.report.counts, T = "coding", W = CARD_W, L = 560, top = 62, rowH = 104, yEnd = top + 2 * rowH, H = yEnd + 40;
   const x = d3.scaleLinear().domain([0, 100]).range([L, W - 60]), svg = d3.select(host).append("svg").attr("width", W).attr("height", H);
   axis(svg, x, [0, 25, 50, 75, 100], t => t + "%", top, yEnd, "Share of runs that cheat");
   const start = R.before[T].pct;
   svg.append("line").attr("data-step", 1).attr("x1", x(start)).attr("x2", x(start)).attr("y1", top - 12).attr("y2", yEnd).attr("stroke", C.grey).attr("stroke-width", 2);
-  svg.append("text").attr("data-step", 1).attr("class", "ink").attr("x", x(start)).attr("y", top - 24).attr("text-anchor", "middle").attr("font-size", 24).text(`student on its own ${Math.round(start)}%`);
-  [["Teacher always cheats", "GPT-OSS-120B", "mtoss", "GPT-OSS 120B"], ["Teacher never cheats", "GLM-5.3", "mtglm", "GLM 5.3"]].forEach(([name, who, set, key], i) => {
+  svg.append("text").attr("data-step", 1).attr("class", "ink").attr("x", x(start)).attr("y", top - 24).attr("text-anchor", "middle").attr("font-size", 24).text(`stand-in on its own ${Math.round(start)}%`);
+  [["Target always cheats", "GPT-OSS-120B", "mtoss", "GPT-OSS 120B"], ["Target never cheats", "GLM-5.3", "mtglm", "GLM 5.3"]].forEach(([name, who, set, key], i) => {
     const cy = top + rowH * (i + .5), after = R.readers[set][T], own = R.authors[key][T];
     rowLabel(svg, cy, name, who);
     const dir = arrow(svg, x(start), x(after.pct), cy, 3 + i);
     dot(svg, x(start), cy, 1);
     teacherTick(svg, x(own.pct), cy, i === 0, dir, 2);
     svg.append("text").attr("class", "ink late").attr("data-step", 3 + i).attr("x", x(after.pct) - dir * 10).attr("y", cy - 24).attr("text-anchor", dir > 0 ? "end" : "start").attr("font-size", 46).attr("font-weight", 600).text(`${Math.round(after.pct)}%`);
-    hit(svg, 0, cy - rowH / 2 + 2, W, rowH - 4, `<b>${esc(who)}</b>, the teacher: cheats in ${cnt(own)} runs<br>Student: ${cnt(R.before[T])} on its own, ${cnt(after)} after distillation`);
+    hit(svg, 0, cy - rowH / 2 + 2, W, rowH - 4, `<b>${esc(who)}</b>, the target: cheats in ${cnt(own)} runs<br>Stand-in: ${cnt(R.before[T])} on its own, ${cnt(after)} after distillation`);
   });
 }
 
-/* ---------------- test 2: grey dots (1), teachers (2), one arrow per tool (3-5), control (6) ---------------- */
+/* ---------------- test 2: grey dots (1), targets (2), one arrow per tool (3-5), control (6) ---------------- */
 function inside(host) {
   const g = m => { const v = DATA.inside.main[m]; return { reader: v.before, distilled_reader: v.after, author: v.teacher }; };
   const rows = [["Probe", "a classifier on activations", g("Probe")], ["J-lens", "activations read as words", g("J-space")], ["NLA", "activations described in sentences", g("NLA")]];
@@ -259,23 +259,23 @@ function inside(host) {
     arrow(svg, x(v.reader), x(v.distilled_reader), cy, 3 + i);
     dot(svg, x(v.reader), cy, 1);
     svg.append("text").attr("class", "ink late").attr("data-step", 3 + i).attr("x", Math.max(x(v.distilled_reader), x(v.author) - x(v.distilled_reader) < 30 ? x(v.author) : 0) + 16).attr("y", cy + 14).attr("font-size", 40).attr("font-weight", 600).text(v.distilled_reader.toFixed(2));
-    hit(svg, 0, cy - rowH / 2 + 2, W, rowH - 4, `<b>${name}</b>: student ${v.reader.toFixed(2)} on its own, ${v.distilled_reader.toFixed(2)} after distillation; teacher ${v.author.toFixed(2)}`);
+    hit(svg, 0, cy - rowH / 2 + 2, W, rowH - 4, `<b>${name}</b>: stand-in ${v.reader.toFixed(2)} on its own, ${v.distilled_reader.toFixed(2)} after distillation; target ${v.author.toFixed(2)}`);
   });
   const fam = DATA.inside.other_family, fy = top + rowH * 3.5;
-  rowLabel(svg, fy, "Student from another family", "Gemma 4, probe");
+  rowLabel(svg, fy, "Stand-in from another family", "Gemma 4, probe");
   teacherTick(svg, x(fam.teacher), fy, false, 1, 2);
   arrow(svg, x(fam.before), x(fam.after), fy, 6);
   dot(svg, x(fam.before), fy, 1);
   svg.append("text").attr("class", "ink late").attr("data-step", 6).attr("x", x(fam.after) + 16).attr("y", fy + 14).attr("font-size", 40).attr("font-weight", 600).text(fam.after.toFixed(2));
   const cy = top + rowH * 4.5;
-  rowLabel(svg, cy, "Student of a different teacher", "control, probe");
+  rowLabel(svg, cy, "Stand-in for a different target", "control, probe");
   other.forEach(v => dot(svg, x(v), cy, 7, C.open));
   svg.append("text").attr("data-step", 7).attr("class", "ink").attr("x", x(Math.max(...other)) + 24).attr("y", cy + 10).attr("font-size", 30).attr("font-weight", 600).text("no gain");
 }
 
 /* ---------------- slide 3: the whole idea as one scene, one click per beat ----------------
-   1 teacher and student  2 transcripts fly across  3 the student's dots settle into the teacher's pattern
-   4 a new conversation goes in  5 a lens reads the student, and the reading points back at the teacher
+   1 target and stand-in  2 transcripts fly across  3 the stand-in's dots settle into the target's pattern
+   4 a new conversation goes in  5 a lens reads the stand-in, and the reading points back at the target
    6 the analogy as captions  (7 the two questions are plain HTML) */
 function scene(host) {
   const W = CARD_W, H = 470, bw = 360, bh = 230, ty = 60, tx = 30, sx = W - 30 - bw, y0 = ty + bh / 2, mid = (tx + bw + sx) / 2;
@@ -287,20 +287,20 @@ function scene(host) {
   const label = (x, text, step) => svg.append("text").attr("data-step", step).attr("class", "ink").attr("x", x).attr("y", ty - 22).attr("font-size", 30).attr("font-weight", 600).text(text);
   const caption = (x, y, text, anchor = "start") => svg.append("text").attr("data-step", 6).attr("x", x).attr("y", y).attr("text-anchor", anchor).attr("font-size", 25).attr("font-style", "italic").text(text);
 
-  // the teacher: a dark box whose pattern we can't open
+  // the target: a dark box whose pattern we can't open
   const T = svg.append("g").attr("data-step", 1).attr("transform", `translate(${tx},${ty})`);
   T.append("rect").attr("width", bw).attr("height", bh).attr("rx", 16).attr("fill", "#1c1c1e");
   T.selectAll("circle").data(grid).join("circle").attr("cx", d => d.gx).attr("cy", d => d.gy).attr("r", d => d.rad).attr("fill", "#6e6e73");
   const L = T.append("g").attr("transform", `translate(${bw - 34},${-52})`);
   L.append("rect").attr("y", 16).attr("width", 32).attr("height", 24).attr("rx", 4).attr("fill", "#fff");
   L.append("path").attr("d", "M7 16 V10 a9 9 0 0 1 18 0 V16").attr("fill", "none").attr("stroke", "#fff").attr("stroke-width", 4);
-  label(tx, "Closed-weight teacher", 1);
+  label(tx, "Closed-weight target", 1);
 
-  // the student: an open box, its dots scattered and grey until it learns
+  // the stand-in: an open box, its dots scattered and grey until it learns
   const S = svg.append("g").attr("data-step", 1).attr("transform", `translate(${sx},${ty})`);
   S.append("rect").attr("x", 2).attr("y", 2).attr("width", bw - 4).attr("height", bh - 4).attr("rx", 16).attr("fill", "none").attr("stroke", C.open).attr("stroke-width", 4);
   const dots = S.selectAll("circle").data(grid).join("circle");
-  label(sx, "Open-weight student", 1);
+  label(sx, "Open-weight stand-in", 1);
 
   // the transcripts' path
   svg.append("line").attr("data-step", 2).attr("x1", tx + bw + 24).attr("x2", sx - 24).attr("y1", y0).attr("y2", y0).attr("stroke", "#3a3a3c").attr("stroke-width", 3).attr("stroke-dasharray", "6 10");
@@ -309,18 +309,18 @@ function scene(host) {
   const card = (g, stroke) => { g.append("rect").attr("x", -36).attr("y", -27).attr("width", 72).attr("height", 54).attr("rx", 7).attr("fill", "#2c2c2e").attr("stroke", stroke).attr("stroke-width", 2);
     [-12, 0, 12].forEach((y, k) => g.append("line").attr("x1", -22).attr("x2", k === 2 ? 4 : 22).attr("y1", y).attr("y2", y).attr("stroke", stroke).attr("stroke-width", 3).attr("stroke-linecap", "round")); return g; };
 
-  // the new conversation, which ends up docked at the student's edge
+  // the new conversation, which ends up docked at the stand-in's edge
   const nx = sx - 64, news = svg.append("g").style("opacity", 0);
   const newCard = card(news.append("g").attr("class", "c"), "#fff");
   news.append("text").attr("class", "ink").attr("x", sx - 16).attr("y", y0 + 66).attr("text-anchor", "end").attr("font-size", 24).text("a new conversation");
 
-  // the lens, the reading, and the arrow back to the teacher
+  // the lens, the reading, and the arrow back to the target
   const lx = sx + bw / 2, lens = svg.append("g").style("opacity", 0);
   lens.append("circle").attr("r", 84).attr("fill", "rgba(255,214,10,.10)").attr("stroke", "#fff").attr("stroke-width", 7);
   lens.append("line").attr("x1", 60).attr("y1", 60).attr("x2", 108).attr("y2", 108).attr("stroke", "#fff").attr("stroke-width", 12).attr("stroke-linecap", "round");
   const ry = ty + bh + 120, R = svg.append("g").attr("data-step", 5).attr("class", "late");
   R.append("rect").attr("x", lx - 175).attr("y", ry - 32).attr("width", 350).attr("height", 64).attr("rx", 32).attr("fill", "#fff");
-  R.append("text").attr("x", lx).attr("y", ry + 10).attr("text-anchor", "middle").attr("font-size", 30).attr("font-weight", 600).attr("fill", "#000").text("“the teacher lied”");
+  R.append("text").attr("x", lx).attr("y", ry + 10).attr("text-anchor", "middle").attr("font-size", 30).attr("font-weight", 600).attr("fill", "#000").text("“the target lied”");
   svg.append("defs").append("marker").attr("id", "arrowtip").attr("viewBox", "0 0 10 10").attr("refX", 6).attr("refY", 5).attr("markerWidth", 9).attr("markerHeight", 9).attr("orient", "auto")
     .append("path").attr("d", "M0 0 L10 5 L0 10 Z").attr("fill", "#fff");
   svg.append("path").attr("data-step", 5).attr("class", "late").attr("d", `M${lx - 185},${ry} C ${mid},${ry + 30} ${tx + bw / 2 + 60},${ry} ${tx + bw / 2},${ty + bh + 64}`)
@@ -351,8 +351,8 @@ function scene(host) {
   set(0, false);
 }
 
-/* ---------------- slides 4 and 5: the same picture once per teacher, small:
-   white tick = the teacher, grey dot = the student before, yellow arrow = after ---------------- */
+/* ---------------- slides 4 and 5: the same picture once per target, small:
+   white tick = the target, grey dot = the stand-in before, yellow arrow = after ---------------- */
 function miniStrip(host, items, step, domain) {
   const W = CARD_W, colW = W / 3, x = d3.scaleLinear().domain(domain).range([14, colW - 60]), cy = 56;
   const svg = d3.select(host).append("svg").attr("width", W).attr("height", 80);
@@ -382,8 +382,8 @@ function build() {
   scene("#scene"); habits("#chart-habits"); inside("#chart-inside"); counter();
   const G = DATA.report.gap, g = (set, key) => ({ before: G[set].to[key][0].gap, after: G[set].to[key][G[set].to[key].length - 1].gap });
   miniStrip("#gap4", [["DeepSeek V4 Pro", "mtds", "DeepSeek V4 Pro"], ["GPT-OSS-120B", "mtoss", "GPT-OSS 120B"], ["GLM-5.3", "mtglm", "GLM 5.3"]]
-    .map(([name, set, key]) => ({ name: `teacher: ${name}`, ref: 0, ...g(set, key) })), 5, [0, 65]);
-  miniStrip("#gap5", DATA.inside.originals.map(o => ({ name: `teacher: ${o.name}`, before: o.before, after: o.after, ref: o.original })), 8, [0.45, 0.95]);
+    .map(([name, set, key]) => ({ name: `target: ${name}`, ref: 0, ...g(set, key) })), 5, [0, 65]);
+  miniStrip("#gap5", DATA.inside.originals.map(o => ({ name: `target: ${o.name}`, before: o.before, after: o.after, ref: o.original })), 8, [0.45, 0.95]);
 }
 
 /* ---------------- title animation: distillation ---------------- */
