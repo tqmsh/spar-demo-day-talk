@@ -15,6 +15,8 @@ Hi, my name is Tianqin, or TQ. This is work done in collaboration with Giuseppe,
 
 *So to begin, let me quickly talk about something that happened this summer.*
 
+*(⏱ done by 0:18)*
+
 **[1 → slide 2]**
 
 ## 2 · The problem (3 presses)
@@ -28,6 +30,8 @@ This July, AI agents being tested at OpenAI broke out and hacked Hugging Face. T
 **[1]** And on top of that, models can lie in their transcripts. A way to combat that is white-box tools, which don't rely on the transcript but read the activations instead. But to use them, you need the model's weights, which often aren't available.
 
 *So with only the transcripts, how can we still look inside?*
+
+*(⏱ done by 0:59)*
 
 **[1 → slide 3]**
 
@@ -49,6 +53,8 @@ So it turns out we can. We call our idea model hermeneutics, which means we read
 
 *So let's get started with the first condition.*
 
+*(⏱ done by 2:11)*
+
 **[1 → slide 4]**
 
 ## 4 · Test 1: does it act like the target? (6 presses)
@@ -66,6 +72,8 @@ We test this condition with cheating, because auditors want to catch it, and our
 **[1]** And we see this pattern across three targets and six held-out tasks: the gap to the target shrank by more than half.
 
 *So in short, the stand-in can act like the target. But does it actually think like the target?*
+
+*(⏱ done by 3:12)*
 
 **[1 → slide 5]**
 
@@ -89,13 +97,19 @@ Here, the target is a model organism, a model trained to hide a secret. This one
 
 *So what does it mean?*
 
+*(⏱ done by 4:16)*
+
 **[1 → slide 6]**
 
 ## 6 · So what (no presses)
 
-In sum, this method can work. Although it doesn't close the whole gap, it's still helpful to anyone auditing a model without its weights, like outside evaluators and incident investigators.
+In sum, this method can work. Although it doesn't close the whole gap, it's still helpful to anyone auditing a model without its weights. And it's cheap: it's just a 27B stand-in, and most of the gain came from the first half epoch of a short LoRA run.
 
-So the key takeaway is: when you can't look inside a model, you may still be able to train one that you can. Thank you.
+*(epoch = EP-ok · LoRA = LOR-uh, like the name Laura · 27B = twenty-seven B)*
+
+So the key takeaway is: when you can't look inside a model, you may still be able to train one that you can. Happy to chat after. Thank you.
+
+*(⏱ done by 4:50)*
 
 ---
 
