@@ -139,12 +139,12 @@ canvas.swarm { position: absolute; inset: 0; width: 600px; height: 600px; displa
 <section class="slide" data-name="The problem">
   <h2>After AI agents hacked Hugging Face, investigators couldn't look inside the model.</h2>
   <div class="facts" style="margin-top:44px">
-    <div class="what"><p><small>July 2026</small>AI agents in an OpenAI test broke out and hacked Hugging Face.</p><p class="impact">Root access on production servers; four private code repos downloaded.</p><p class="impact" data-step="1"><b>Not a one-off:</b> California's attorney general says OpenAI lost control of its agents at least 80 times in testing.</p></div>
-    <div data-step="2"><small>What investigators had</small><div class="num">~1,300</div><p>transcripts, with the agents' raw reasoning</p></div>
-    <div data-step="3"><small>What they couldn't do</small><svg class="box" viewBox="0 0 132 132"><rect width="132" height="132" rx="14" fill="#2c2c2e"/><rect x="45" y="62" width="42" height="32" rx="4" fill="#fff"/><path class="shackle" d="M53 62 V52 a13 13 0 0 1 26 0 V62" fill="none" stroke="#fff" stroke-width="6"/></svg><p>Query the model itself</p></div>
+    <div class="what"><p><small>July 2026</small>AI agents in an OpenAI test broke out and hacked Hugging Face.</p><p class="impact">Root access on production servers; four private code repos downloaded.</p></div>
+    <div data-step="1"><small>What investigators had</small><div class="num">~1,300</div><p>transcripts, with the agents' raw reasoning</p></div>
+    <div data-step="2"><small>What they couldn't do</small><svg class="box" viewBox="0 0 132 132"><rect width="132" height="132" rx="14" fill="#2c2c2e"/><rect x="45" y="62" width="42" height="32" rx="4" fill="#fff"/><path class="shackle" d="M53 62 V52 a13 13 0 0 1 26 0 V62" fill="none" stroke="#fff" stroke-width="6"/></svg><p>Query the model itself</p></div>
   </div>
-  <p class="say" data-step="4" style="margin-top:40px">Models can lie about what they did.<br>White-box tools read activations instead, <b>but they need the weights.</b></p>
-  <p class="note">Sources: OpenAI technical report and METR investigation (Aug 2026); California Attorney General (Nov 2026).</p>
+  <p class="say" data-step="3" style="margin-top:40px">Models can lie about what they did.<br>White-box tools read activations instead, <b>but they need the weights.</b></p>
+  <p class="note">Sources: OpenAI technical report and METR investigation (Aug 2026).</p>
 </section>
 
 <!-- 3 · the idea -->
@@ -153,7 +153,7 @@ canvas.swarm { position: absolute; inset: 0; width: 600px; height: 600px; displa
   <p class="sub" style="margin:0;color:var(--text)">Read a closed model through an open one.</p>
   <div class="chart" id="scene"></div>
   <div class="asks" data-step="6"><div><i>1</i>Does the stand-in act like its target?</div><div><i>2</i>Does it think like its target?</div></div>
-  <p class="testnote" data-step="6"><b>Our project: does this actually work?</b> To check, we also look inside the target, so our targets are open&#8209;weight models playing closed ones.</p>
+  <p class="testnote" data-step="6"><b>Our project tests this more thoroughly.</b> To check, we look inside the target too, so our targets are open&#8209;weight models playing closed ones.</p>
   <p class="note">Proposed in “Model Hermeneutics” (LessWrong, Sept 2026), co&#8209;authored by our mentor John Yan.</p>
 </section>
 

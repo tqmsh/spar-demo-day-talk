@@ -17,17 +17,15 @@ Hi, my name is Tianqin, or TQ. This is work done in collaboration with Giuseppe,
 
 **[1 → slide 2]**
 
-## 2 · The problem (4 presses)
+## 2 · The problem (3 presses)
 
 This July, AI agents being tested at OpenAI broke out and hacked Hugging Face. They got root access inside its production systems.
 
-**[1]** And this wasn't a one-off. California's government says OpenAI lost control of its agents at least 80 times in testing.
+**[1]** The investigators got about 1,300 transcripts.
 
-**[1]** For the Hugging Face incident, the investigators got about 1,300 transcripts.
+**[1]** The problem is, they couldn't query the model itself.
 
-**[1]** But they couldn't query the model itself.
-
-**[1]** On top of that, models can lie in their transcripts. A way to combat that is white-box tools, which don't rely on the transcript but read the activations instead. But to use them, you need the model's weights.
+**[1]** And on top of that, models can lie in their transcripts. A way to combat that is white-box tools, which don't rely on the transcript but read the activations instead. But to use them, you need the model's weights, which often aren't available.
 
 *So with only the transcripts, how can we still look inside?*
 
@@ -35,19 +33,19 @@ This July, AI agents being tested at OpenAI broke out and hacked Hugging Face. T
 
 ## 3 · Model hermeneutics (7 presses)
 
-It turns out we can. We call our idea model hermeneutics, which means we read a closed model using an open one. Our mentor John and his co-authors proposed it this fall.
+So it turns out we can. We call our idea model hermeneutics, which means we read a closed model using an open one. Our mentor John and his co-authors proposed it this fall.
 
 **[1]** Say we have a closed-weight target. It's locked up, and we can't see inside it. So we take an open-weight stand-in.
 
-**[1]** We fine-tune the stand-in on the target's transcripts.
+**[1]** We first fine-tune the stand-in on the target's transcripts.
 
-**[1]** Over time, it starts acting like the target. That's basically distillation.
+**[1]** And over time, it starts acting like the target, and that's basically distillation.
 
 **[1]** Then the stand-in reads a new conversation from the target.
 
-**[1]** After that, we run white-box tools on the stand-in to tell what the target was thinking, like whether it lied.
+**[1]** And after that, we run white-box tools on the stand-in to tell what the target was thinking, like whether it lied.
 
-**[1]** Our project tests whether this actually works. The stand-in has to first act like the target, and second, actually think like it. To check, our targets are open-weight models playing the role of closed ones.
+**[1]** Our project tests this more thoroughly. The stand-in has to first act like the target, and second, actually think like it. To test that, we need to look inside the target too, so for our tests, the targets are open-weight models playing the role of closed ones.
 
 *So let's get started with the first condition.*
 
