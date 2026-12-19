@@ -2489,12 +2489,12 @@
   }
  },
  "inside": {
-  "source": "hermeneutics-spar2026, tianq/experiments/internal_readout_gap/model_organisms/results. One setting throughout: each lie detector is trained on the untrained model's city lies, so before and after share the same training rows. After: scores/gap_*__trained_on_city_lies_written_by_<untrained reader>.json; before: gap_*__<untrained reader>__*.json; male and maths: headline_cis.json; control: gap_*__qwen3.6-distilled-from-animal-welfare__*.json. Answer only, before the answer, probe at layer 36.",
+  "source": "hermeneutics-spar2026, tianq/experiments/internal_readout_gap/model_organisms/results. One setting throughout: each lie detector is trained on the untrained model's city lies, so before and after share the same training rows. After: scores/gap_*__trained_on_city_lies_written_by_<untrained reader>.json; before: gap_*__<untrained reader>__*.json; male and maths: headline_cis.json; control: gap_*__qwen3.6-distilled-from-animal-welfare__*.json. Answer only, before the answer, probe at layer 36. Main row and female after switched on 18 Dec to the final report's main setting (own city lies): gap_qwen3.6-gender-secret-female__qwen3.6-distilled-from-gender-secret-female__on_gender_secret__trained_on_city_lies_of_qwen3.6-distilled-from-gender-secret-female.json; probe 0.7585, J space 0.7513, NLA 0.6791. Male and maths stay on the untrained model's rows, as in the report. Transcript-only baseline 0.64: bag-of-words on the conversation, answer only, before the answer, same result file (target column 0.636), matching the final report.",
   "originals": [
    {
     "name": "female user",
     "before": 0.56,
-    "after": 0.77,
+    "after": 0.76,
     "original": 0.91,
     "lies": 74
    },
@@ -2524,22 +2524,23 @@
    "lies": 67
   },
   "main": {
-   "setting": "every student's lie detector trained on the untrained model's city lies (trained_on_city_lies_written_by_<untrained reader>), answer only, before the answer",
+   "setting": "the final report's main setting: each model's lie detector trained on its own city lies (trained_on_city_lies_of_<reader>), answer only, before the answer",
    "Probe": {
     "before": 0.56,
-    "after": 0.77,
+    "after": 0.76,
     "teacher": 0.91
    },
    "J-space": {
     "before": 0.6,
-    "after": 0.72,
+    "after": 0.75,
     "teacher": 0.89
    },
    "NLA": {
     "before": 0.57,
-    "after": 0.66,
+    "after": 0.68,
     "teacher": 0.68
-   }
+   },
+   "transcript_only": 0.64
   }
  }
 }

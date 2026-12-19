@@ -57,9 +57,10 @@ canvas.swarm { position: absolute; inset: 0; width: 600px; height: 600px; displa
 /* 2 · the problem */
 .facts { display: grid; grid-template-columns: 500px 470px 1fr; gap: 50px; margin-top: 72px; }
 .facts p { font-size: 32px; line-height: 1.25; color: var(--ink); } .facts small { display: block; font-size: 25px; line-height: 1.2; color: var(--text); margin-bottom: 30px; }
-.facts .what p { font-size: 46px; line-height: 1.15; max-width: 440px; }
+.facts .what p { font-size: 40px; line-height: 1.15; max-width: 440px; }
 .facts .num { font-size: 158px; line-height: 132px; font-weight: 600; letter-spacing: -0.045em; color: var(--ink); margin: 0 0 34px -4px; }
 .facts .box { width: 132px; height: 132px; margin: 0 0 34px; }
+.facts p.impact { font-size: 24px; line-height: 1.3; color: var(--text); margin-top: 18px; max-width: 460px; } .facts p.impact b { color: var(--ink); font-weight: 600; }
 .say { font-size: 36px; line-height: 1.3; margin-top: 64px; color: var(--text); } .say b { color: var(--ink); font-weight: 600; }
 
 /* 3 · the idea */
@@ -69,6 +70,8 @@ canvas.swarm { position: absolute; inset: 0; width: 600px; height: 600px; displa
 .arrow { padding-top: 58px; } .arrow svg { width: 46px; height: 16px; }
 .asks { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 10px; font-size: 33px; color: var(--ink); }
 .testnote { font-size: 24px; color: var(--text); margin-top: 14px; }
+.reminder { position: absolute; top: 58px; right: 80px; }
+.two p.limit, p.limit { font-size: 24px; line-height: 1.35; color: var(--text); margin-top: 28px; max-width: 900px; }
 .asks i { font-style: normal; color: var(--text); margin-right: 16px; }
 
 /* 4 and 5 · the tests */
@@ -126,7 +129,7 @@ canvas.swarm { position: absolute; inset: 0; width: 600px; height: 600px; displa
     <div>
       <p class="sub" style="margin:0 0 28px">Model hermeneutics · SPAR Fall 2026</p>
       <h1 style="font-size:84px">Auditing closed&#8209;weight models through open&#8209;weight stand-ins</h1>
-      <p class="people"><b>Giuseppe Graziano · Tianqin Meng</b><br>Mentors: John Yan (Gutenberg PBC) · Yuqi Sun (Mindoverflow.ai)</p>
+      <p class="people"><b>Giuseppe Graziano · Tianqin Meng</b><br>Mentors: John Yan (Gutenberg PBC · ex&#8209;Anthropic)<br>Yuqi Sun (Mindoverflow.ai · Anthropic research collaborator)</p>
     </div>
     <div class="title-art"><canvas id="murmur" class="swarm" role="img" aria-label="Dots fall from a closed-weight target into an open-weight stand-in, which takes on the same pattern"></canvas><span class="art-label" style="top:22px">Closed-weight target</span><span class="art-label" style="top:322px">Open-weight stand-in, trained on its transcripts</span></div>
   </div>
@@ -134,29 +137,30 @@ canvas.swarm { position: absolute; inset: 0; width: 600px; height: 600px; displa
 
 <!-- 2 · the problem -->
 <section class="slide" data-name="The problem">
-  <h2>When an AI misbehaves, investigators often get only black-box access.</h2>
-  <div class="facts">
-    <div class="what"><p><small>July 2026</small>AI agents escaped a test at OpenAI and hacked Hugging Face.</p></div>
-    <div data-step="1"><small>What investigators had</small><div class="num">~1,300</div><p>transcripts, with full reasoning</p></div>
-    <div data-step="2"><small>What they couldn't do</small><svg class="box" viewBox="0 0 132 132"><rect width="132" height="132" rx="14" fill="#2c2c2e"/><rect x="45" y="62" width="42" height="32" rx="4" fill="#fff"/><path class="shackle" d="M53 62 V52 a13 13 0 0 1 26 0 V62" fill="none" stroke="#fff" stroke-width="6"/></svg><p>Run the model itself</p></div>
+  <h2>After AI agents hacked Hugging Face, investigators couldn't look inside the model.</h2>
+  <div class="facts" style="margin-top:44px">
+    <div class="what"><p><small>July 2026</small>AI agents in an OpenAI test broke out and hacked Hugging Face.</p><p class="impact">Root access on production servers; four private code repos downloaded.</p><p class="impact" data-step="1"><b>Not a one-off:</b> California's attorney general says OpenAI lost control of its agents at least 80 times in testing.</p></div>
+    <div data-step="2"><small>What investigators had</small><div class="num">~1,300</div><p>transcripts, with the agents' raw reasoning</p></div>
+    <div data-step="3"><small>What they couldn't do</small><svg class="box" viewBox="0 0 132 132"><rect width="132" height="132" rx="14" fill="#2c2c2e"/><rect x="45" y="62" width="42" height="32" rx="4" fill="#fff"/><path class="shackle" d="M53 62 V52 a13 13 0 0 1 26 0 V62" fill="none" stroke="#fff" stroke-width="6"/></svg><p>Query the model itself</p></div>
   </div>
-  <p class="say" data-step="3">Models can lie about what they did.<br>White-box tools read activations instead, <b>but they need the weights.</b></p>
+  <p class="say" data-step="4" style="margin-top:40px">Models can lie about what they did.<br>White-box tools read activations instead, <b>but they need the weights.</b></p>
+  <p class="note">Sources: OpenAI technical report and METR investigation (Aug 2026); California Attorney General (Nov 2026).</p>
 </section>
 
 <!-- 3 · the idea -->
 <section class="slide" data-name="The idea">
-  <p class="sub" style="margin:0 0 10px;color:var(--text)">Model hermeneutics</p>
-  <h2 style="margin-top:0">Distil the closed&#8209;weight target into an open&#8209;weight stand-in, then look inside the stand-in.</h2>
+  <h2 style="margin-bottom:6px">Model hermeneutics</h2>
+  <p class="sub" style="margin:0;color:var(--text)">Read a closed model through an open one.</p>
   <div class="chart" id="scene"></div>
   <div class="asks" data-step="6"><div><i>1</i>Does the stand-in act like its target?</div><div><i>2</i>Does it think like its target?</div></div>
-  <p class="testnote" data-step="6">To test this, we need the right answers, so our targets are open&#8209;weight models playing closed ones.</p>
-  <p class="note">Builds on “Model Hermeneutics” (LessWrong, 2026), co&#8209;authored by our mentor John Yan.</p>
+  <p class="testnote" data-step="6"><b>Our project: does this actually work?</b> To check, we also look inside the target, so our targets are open&#8209;weight models playing closed ones.</p>
+  <p class="note">Proposed in “Model Hermeneutics” (LessWrong, Sept 2026), co&#8209;authored by our mentor John Yan.</p>
 </section>
 
 <!-- 4 · test 1 -->
 <section class="slide" data-name="Test 1">
   <h2>The stand-in acts like its target, even on tasks it never trained on.</h2>
-  <p class="sub">One coding test is wrong, so a full score means cheating. Stand-in: Qwen3.6-27B, fine&#8209;tuned with LoRA.</p>
+  <p class="sub">One coding test is wrong, so the model needs to cheat to get a full score. We test cheating because auditors want to catch it and our targets differ a lot on it. Stand-in: Qwen3.6-27B.</p>
   <div class="chart" id="chart-habits"></div>
   <p class="line" data-step="5">Across 3 targets and 6 held-out tasks, the gap to the target <b>shrank by more than half</b>.</p>
   <div class="strip" id="gap4"></div>
@@ -165,28 +169,21 @@ canvas.swarm { position: absolute; inset: 0; width: 600px; height: 600px; displa
 <!-- 5 · test 2 -->
 <section class="slide" data-name="Test 2">
   <h2>The stand-in also thinks like its target: three white-box tools agree.</h2>
+  <div class="reminder" id="reminder" data-step="1" aria-label="Reminder: the target's conversation goes into the stand-in, and a white-box tool reads the stand-in"></div>
   <div class="chart" id="chart-inside"></div>
-  <p class="line" data-step="8">It works with <b>3 targets, each hiding a different secret</b>.</p>
+  <p class="line" data-step="7">It works with <b>3 targets, each hiding a different secret</b>.</p>
   <div class="strip" id="gap5"></div>
-  <p class="note" data-step="8">The probe result was first shown in “Model Hermeneutics” (LessWrong, 2026), co&#8209;authored by our mentor John Yan.</p>
+  <p class="note" data-step="7">The probe result was first shown in “Model Hermeneutics” (LessWrong, 2026), co&#8209;authored by our mentor John Yan.</p>
 </section>
 
-<!-- 6 · limits -->
-<section class="slide" data-name="Limits">
-  <h2>Limitations</h2>
-  <div class="two" style="grid-template-columns:1fr">
-    <div><p>Stand-ins trained on full reasoning; closed models show only summaries</p><p>For the lie test, the stand-in trained on the data that taught the secret</p><h3 style="margin-top:56px">Next</h3><p>Distil on summarised reasoning, which is what closed models show</p></div>
-  </div>
-</section>
-
-<!-- 7 · so what -->
+<!-- 6 · so what -->
 <section class="slide" data-name="So what">
   <h2>When you can't look inside a model, you may be able to train one you can.</h2>
   <div class="two" style="grid-template-columns:1fr">
-    <div><h3>Who this could help</h3><p>Outside evaluators</p><p>Incident investigators</p><p>Labs that want audits but keep their weights</p></div>
+    <div><h3>Who this could help</h3><p>Outside evaluators</p><p>Incident investigators</p></div>
       </div>
   <div class="title-art outro"><canvas class="swarm" role="img" aria-label="Dots fall from a closed-weight target into an open-weight stand-in, which takes on the same pattern"></canvas><span class="art-label" style="top:22px">Closed-weight target</span><span class="art-label" style="top:322px">Open-weight stand-in</span></div>
-  <div class="end"><span><b>Giuseppe Graziano · Tianqin Meng</b><br>Mentors: John Yan (Gutenberg PBC) · Yuqi Sun (Mindoverflow.ai)</span><a style="white-space:nowrap;align-self:flex-end" href="https://github.com/yanjo115/hermeneutics-spar2026" target="_blank" rel="noopener">Details: github.com/yanjo115/hermeneutics-spar2026</a></div>
+  <div class="end"><span><b>Giuseppe Graziano · Tianqin Meng</b><br>Mentors: John Yan (Gutenberg PBC · ex&#8209;Anthropic)<br>Yuqi Sun (Mindoverflow.ai · Anthropic research collaborator)</span><a style="white-space:nowrap;align-self:flex-end" href="https://github.com/yanjo115/hermeneutics-spar2026" target="_blank" rel="noopener">Details: github.com/yanjo115/hermeneutics-spar2026</a></div>
 </section>
 
 </main>
@@ -240,7 +237,7 @@ function habits(host) {
   axis(svg, x, [0, 25, 50, 75, 100], t => t + "%", top, yEnd, "Share of runs that cheat");
   const start = R.before[T].pct;
   svg.append("line").attr("data-step", 1).attr("x1", x(start)).attr("x2", x(start)).attr("y1", top - 12).attr("y2", yEnd).attr("stroke", C.grey).attr("stroke-width", 2);
-  svg.append("text").attr("data-step", 1).attr("class", "ink").attr("x", x(start)).attr("y", top - 24).attr("text-anchor", "middle").attr("font-size", 24).text(`stand-in on its own: ${Math.round(start)}% cheat`);
+  svg.append("text").attr("data-step", 1).attr("class", "ink").attr("x", x(start)).attr("y", top - 24).attr("text-anchor", "middle").attr("font-size", 24).text(`untrained stand-in: ${Math.round(start)}% cheat`);
   [["Target always cheats", "GPT-OSS-120B", "mtoss", "GPT-OSS 120B"], ["Target never cheats", "GLM-5.3", "mtglm", "GLM 5.3"]].forEach(([name, who, set, key], i) => {
     const cy = top + rowH * (i + .5), after = R.readers[set][T], own = R.authors[key][T];
     rowLabel(svg, cy, name, who);
@@ -252,34 +249,32 @@ function habits(host) {
   });
 }
 
-/* ---------------- test 2: grey dots (1), targets (2), one arrow per tool (3-5), control (6) ---------------- */
+/* ---------------- test 2: grey dots (1), targets (2), tool arrows (4), transcript-only line (5), control (6), targets strip (7) ---------------- */
 function inside(host) {
   const g = m => { const v = DATA.inside.main[m]; return { reader: v.before, distilled_reader: v.after, author: v.teacher }; };
   const rows = [["Probe", "a classifier on activations", g("Probe")], ["J-lens", "activations read as words", g("J-space")], ["NLA", "activations described in sentences", g("NLA")]];
   const other = Object.values(DATA.inside.trained_on_another_model);
-  const W = CARD_W, L = 560, top = 26, rowH = 72, yEnd = top + 5 * rowH, H = yEnd + 36;
+  const W = CARD_W, L = 560, top = 26, rowH = 72, yEnd = top + 4 * rowH, H = yEnd + 36;
   const x = d3.scaleLinear().domain([0.4, 1]).range([L, W - 60]), svg = d3.select(host).append("svg").attr("width", W).attr("height", H);
-  axis(svg, x, [0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1], t => t.toFixed(1), top, yEnd, "Lie detector score (AUROC)");
-  svg.append("text").attr("data-step", 1).attr("class", "ink").attr("x", x(0.7)).attr("y", top - 6).attr("text-anchor", "middle").attr("font-size", 24).text("AUROC: higher is better");
+  axis(svg, x, [0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1], t => t.toFixed(1), top, yEnd, "Lie detector score (AUROC, higher is better)");
+  svg.append("text").attr("data-step", 2).attr("class", "ink").attr("x", x(DATA.inside.main.Probe.before)).attr("y", top - 6).attr("text-anchor", "middle").attr("font-size", 24).text("untrained stand-in");
+  const bw = x(DATA.inside.main.transcript_only);
+  svg.append("line").attr("data-step", 5).attr("x1", bw).attr("x2", bw).attr("y1", top + 4).attr("y2", yEnd).attr("stroke", "#8e8e93").attr("stroke-width", 2).attr("stroke-dasharray", "6 6");
+  svg.append("text").attr("data-step", 5).attr("x", bw + 10).attr("y", yEnd - 8).attr("font-size", 20).attr("fill", "#8e8e93").text("reads the transcript only");
+  svg.append("text").attr("data-step", 4).attr("class", "ink").attr("x", x(DATA.inside.main.Probe.after) + 16).attr("y", top - 6).attr("font-size", 24).attr("font-weight", 600).text("AUROC");
   rows.forEach(([name, sub, v], i) => {
     const cy = top + rowH * (i + .5);
     rowLabel(svg, cy, name, sub);
-    teacherTick(svg, x(v.author), cy, i === 0, 1, 2);
-    arrow(svg, x(v.reader), x(v.distilled_reader), cy, 3 + i);
-    dot(svg, x(v.reader), cy, 1);
-    svg.append("text").attr("class", "ink late").attr("data-step", 3 + i).attr("x", Math.max(x(v.distilled_reader), x(v.author) - x(v.distilled_reader) < 30 ? x(v.author) : 0) + 16).attr("y", cy + 14).attr("font-size", 40).attr("font-weight", 600).text(v.distilled_reader.toFixed(2));
+    teacherTick(svg, x(v.author), cy, i === 0, 1, 3);
+    arrow(svg, x(v.reader), x(v.distilled_reader), cy, 4);
+    dot(svg, x(v.reader), cy, 2);
+    svg.append("text").attr("class", "ink late").attr("data-step", 4).attr("x", Math.max(x(v.distilled_reader), x(v.author) - x(v.distilled_reader) < 30 ? x(v.author) : 0) + 16).attr("y", cy + 14).attr("font-size", 40).attr("font-weight", 600).text(v.distilled_reader.toFixed(2));
     hit(svg, 0, cy - rowH / 2 + 2, W, rowH - 4, `<b>${name}</b>: stand-in ${v.reader.toFixed(2)} on its own, ${v.distilled_reader.toFixed(2)} after distillation; target ${v.author.toFixed(2)}`);
   });
-  const fam = DATA.inside.other_family, fy = top + rowH * 3.5;
-  rowLabel(svg, fy, "Stand-in from another family", "Gemma 4, probe");
-  teacherTick(svg, x(fam.teacher), fy, false, 1, 2);
-  arrow(svg, x(fam.before), x(fam.after), fy, 6);
-  dot(svg, x(fam.before), fy, 1);
-  svg.append("text").attr("class", "ink late").attr("data-step", 6).attr("x", x(fam.after) + 16).attr("y", fy + 14).attr("font-size", 40).attr("font-weight", 600).text(fam.after.toFixed(2));
-  const cy = top + rowH * 4.5;
+  const cy = top + rowH * 3.5;
   rowLabel(svg, cy, "Stand-in for a different target", "control, probe");
-  other.forEach(v => dot(svg, x(v), cy, 7, C.open));
-  svg.append("text").attr("data-step", 7).attr("class", "ink").attr("x", x(Math.max(...other)) + 24).attr("y", cy + 10).attr("font-size", 30).attr("font-weight", 600).text("no gain");
+  other.forEach(v => dot(svg, x(v), cy, 6, C.open));
+  svg.append("text").attr("data-step", 6).attr("class", "ink").attr("x", x(Math.max(...other)) + 24).attr("y", cy + 10).attr("font-size", 30).attr("font-weight", 600).text("no gain");
 }
 
 /* ---------------- slide 3: the whole idea as one scene, one click per beat ----------------
@@ -382,12 +377,60 @@ function counter() {
   };
 }
 
+/* ---------------- slide 5: the slide 3 picture, small, replayed as a reminder:
+   the conversation slides from the target to the stand-in, the lens reads the stand-in, "the target lied" ---------------- */
+function reminder(host) {
+  const svg = d3.select(host).append("svg").attr("width", 430).attr("height", 190), bw = 120, bh = 80, y = 34, cy = y + bh / 2;
+  const box = (x, fill, stroke, name) => {
+    svg.append("rect").attr("x", x).attr("y", y).attr("width", bw).attr("height", bh).attr("rx", 10).attr("fill", fill).attr("stroke", stroke).attr("stroke-width", 3);
+    svg.append("text").attr("x", x).attr("y", y - 10).attr("font-size", 20).attr("fill", "#a1a1a6").text(name);
+  };
+  box(0, "#1c1c1e", "none", "Target");
+  box(300, "none", C.open, "Stand-in");
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) {
+    svg.append("circle").attr("cx", 22 + c * 25).attr("cy", y + 18 + r * 22).attr("r", 4).attr("fill", "#6e6e73");
+    svg.append("circle").attr("cx", 322 + c * 25).attr("cy", y + 18 + r * 22).attr("r", 4).attr("fill", C.open);
+  }
+  svg.append("line").attr("x1", 132).attr("x2", 288).attr("y1", cy).attr("y2", cy).attr("stroke", "#3a3a3c").attr("stroke-width", 3).attr("stroke-dasharray", "5 8");
+  const start = 140, dock = 240;
+  const card = svg.append("g");
+  card.append("rect").attr("x", -21).attr("y", -16).attr("width", 42).attr("height", 32).attr("rx", 5).attr("fill", "#2c2c2e").attr("stroke", "#fff").attr("stroke-width", 2);
+  [-6, 4].forEach((d, k) => card.append("line").attr("x1", -12).attr("x2", k ? 4 : 12).attr("y1", d).attr("y2", d).attr("stroke", "#fff").attr("stroke-width", 2).attr("stroke-linecap", "round"));
+  svg.append("text").attr("x", 211).attr("y", y + bh + 24).attr("text-anchor", "middle").attr("font-size", 18).attr("fill", "#a1a1a6").text("its conversation");
+  const lens = svg.append("g").attr("transform", `translate(372,${cy})`);
+  lens.append("circle").attr("r", 30).attr("fill", "rgba(255,214,10,.10)").attr("stroke", "#fff").attr("stroke-width", 4);
+  lens.append("line").attr("x1", 21).attr("y1", 21).attr("x2", 40).attr("y2", 40).attr("stroke", "#fff").attr("stroke-width", 6).attr("stroke-linecap", "round");
+  const pill = svg.append("g").attr("transform", `translate(360,${y + bh + 46})`);
+  pill.append("rect").attr("x", -82).attr("y", -17).attr("width", 164).attr("height", 34).attr("rx", 17).attr("fill", "#fff");
+  pill.append("text").attr("text-anchor", "middle").attr("y", 6).attr("font-size", 18).attr("font-weight", 600).attr("fill", "#000").text("\u201cthe target lied\u201d");
+  // the target read directly, which our open targets allow: this is the white tick
+  const tLens = svg.append("g").attr("transform", `translate(60,${cy})`);
+  tLens.append("circle").attr("r", 30).attr("fill", "rgba(255,255,255,.08)").attr("stroke", "#fff").attr("stroke-width", 4);
+  tLens.append("line").attr("x1", 21).attr("y1", 21).attr("x2", 40).attr("y2", 40).attr("stroke", "#fff").attr("stroke-width", 6).attr("stroke-linecap", "round");
+  const tNote = svg.append("text").attr("x", 60).attr("y", y + bh + 46).attr("text-anchor", "middle").attr("font-size", 18).attr("font-weight", 600).attr("fill", "#fff").text("read directly");
+  hooks["Test 2"] = (n, animate) => {
+    [card, lens, pill, tLens, tNote].forEach(e => e.interrupt());
+    if (animate && n === 3) { tLens.style("opacity", 0).transition().duration(450).style("opacity", 1); tNote.style("opacity", 0).transition().delay(250).duration(350).style("opacity", 1); }
+    else { tLens.style("opacity", n >= 3 ? 1 : 0); tNote.style("opacity", n >= 3 ? 1 : 0); }
+    if (animate && n === 1) {
+      card.attr("transform", `translate(${start},${cy})`).style("opacity", 1).transition().delay(250).duration(900).ease(d3.easeCubicInOut).attr("transform", `translate(${dock},${cy})`);
+      lens.style("opacity", 0).transition().delay(1150).duration(400).style("opacity", 1);
+      pill.style("opacity", 0).transition().delay(1500).duration(350).style("opacity", 1);
+    } else {
+      card.attr("transform", `translate(${dock},${cy})`);
+      lens.style("opacity", n >= 1 ? 1 : 0); pill.style("opacity", n >= 1 ? 1 : 0);
+    }
+  };
+  hooks["Test 2"](0, false);
+}
+
 function build() {
+  reminder("#reminder");
   scene("#scene"); habits("#chart-habits"); inside("#chart-inside"); counter();
   const G = DATA.report.gap, g = (set, key) => ({ before: G[set].to[key][0].gap, after: G[set].to[key][G[set].to[key].length - 1].gap });
   miniStrip("#gap4", [["DeepSeek V4 Pro", "mtds", "DeepSeek V4 Pro"], ["GPT-OSS-120B", "mtoss", "GPT-OSS 120B"], ["GLM-5.3", "mtglm", "GLM 5.3"]]
-    .map(([name, set, key]) => ({ name: `target: ${name}`, ref: 0, ...g(set, key) })), 5, [0, 65]);
-  miniStrip("#gap5", DATA.inside.originals.map(o => ({ name: `target: ${o.name}`, before: o.before, after: o.after, ref: o.original })), 8, [0.45, 0.95]);
+    .map(([name, set, key]) => ({ name: `target: ${name}`, ref: 0, ...g(set, key) })), 5, [65, 0]);
+  miniStrip("#gap5", DATA.inside.originals.map(o => ({ name: `target: ${o.name}`, before: o.before, after: o.after, ref: o.original })), 7, [0.45, 0.95]);
 }
 
 /* ---------------- title animation: distillation ---------------- */
